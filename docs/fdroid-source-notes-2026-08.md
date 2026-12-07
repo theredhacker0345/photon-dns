@@ -1,7 +1,8 @@
 # F-Droid Source Notes — August 2026
 
 These notes preserve the external policy evidence used for the Pocket Relay
-release-readiness verification. They are not a claim of acceptance by F-Droid.
+release-readiness verification; the submission outcome recorded below covers
+F-Droid's acceptance.
 
 | Topic | Verified F-Droid guidance | Source |
 |---|---|---|

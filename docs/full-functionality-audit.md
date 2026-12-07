@@ -39,7 +39,7 @@ The post-repair audit passed the project’s deterministic suite (**69 tests**),
 
 ## Physical-Device Acceptance Checks
 
-Before an F-Droid submission, install the unsigned or reproducibly signed ARM64 release on a dedicated Android phone. Grant notification permission, configure a disposable Telegram bot and a real model credential, complete the in-app gateway test, send an owner prompt, queue a console task, and verify one scheduled task. Confirm that an unapproved Telegram identity is ignored, that switching off charging-aware mode results in a native low-battery warning at the selected threshold, and that plugging/unplugging and reducing free storage cause the configured native policy behavior. Finally, reboot and unlock the device to validate opt-in restart behavior on the target Android/OEM combination.
+Before relying on a release build, install the unsigned or reproducibly signed ARM64 release on a dedicated Android phone. Grant notification permission, configure a disposable Telegram bot and a real model credential, complete the in-app gateway test, send an owner prompt, queue a console task, and verify one scheduled task. Confirm that an unapproved Telegram identity is ignored, that switching off charging-aware mode results in a native low-battery warning at the selected threshold, and that plugging/unplugging and reducing free storage cause the configured native policy behavior. Finally, reboot and unlock the device to validate opt-in restart behavior on the target Android/OEM combination.
 
 ## Audit Boundary
 
