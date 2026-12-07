@@ -128,7 +128,7 @@
 - [x] Remove unused app dependencies and prototype naming from the Android release graph
 - [x] Add a source-controlled unsigned-release policy, release preflight, and F-Droid handoff evidence that cannot fall back to the debug signing key
 - [x] Run final sandbox test, type, SBOM, license, and APK-integrity validation gates
-- [ ] Complete F-Droid build-server and post-gap-closure physical-device validation; immutable public tag `v1.0.0-fdroid.2` and F-Droid MR !46222 are already published, while maintainer review and hardware remain external gates
+- [ ] Complete post-gap-closure physical-device validation; F-Droid published 1.0.0 (version code 1, built from commit `2a328d493b76b847c692c2841f4344bb38f425c0`) through MR !46222, while hardware remains an external gate
 - [x] Retrieve, batch-resolve, validate, publish, and reply to all three latest linsui review instructions on F-Droid MR !46222
 - [x] Retrieve the latest three non-system linsui review notes on F-Droid MR !46222 and map every request to the reviewed metadata field
 - [x] Implement the exact F-Droid recipe corrections requested across all three linsui notes
