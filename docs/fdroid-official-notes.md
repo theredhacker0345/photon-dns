@@ -19,9 +19,9 @@ Key requirements relevant to Pocket Relay:
 - Reproducible builds are encouraged for new apps. F-Droid verifies the build against upstream binaries when Binaries/build.binary metadata is configured, using APK signatures and byte-for-byte matching apart from signatures.
 - F-Droid policy requires a unique Android application ID, source-buildable dependencies, no undisclosed anti-features, and no downloading additional executable binaries without explicit informed opt-in.
 
-Current project status: the recipe now references the public Pocket Relay GitLab
-repository and pins immutable source tag `v1.0.0-fdroid.2`
-(`4ce53341ce0f47ad94f164a0d4fbff40b137f5d2`). The metadata contribution is
-submitted for maintainer review in [fdroid/fdroiddata merge request !46222](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/46222).
-F-Droid lint, build-server verification, reviewer anti-feature confirmation,
-and acceptance remain pending.
+Current project status: F-Droid accepted the recipe in
+[fdroid/fdroiddata merge request !46222](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/46222)
+and published version 1.0.0 (version code 1) on 2026-11-17, built from public
+commit `2a328d493b76b847c692c2841f4344bb38f425c0` with the `NonFreeNet` label
+applied. F-Droid lint and build-server verification passed for that build; real
+ARM64 hardware acceptance remains the owner's own gate.

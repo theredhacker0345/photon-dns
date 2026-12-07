@@ -6,9 +6,7 @@ All notable user-facing changes to Pocket Relay are documented here. This projec
 
 Pocket Relay now includes an owner-reviewed Skills workspace with first-party sample skills, GitHub imports, portable exports, and Android share support. The control plane also received a refined mobile interface with layered theme surfaces, clearer host status, larger actions, and improved accessibility semantics.
 
-## 1.0.1
-
-This patch release fixes the F-Droid launch crash caused by the native React host assuming Hermes while the F-Droid recipe correctly packages JavaScriptCore. The host now follows `BuildConfig.IS_HERMES_ENABLED`, keeping standard Hermes builds and F-Droid JSC builds aligned. Android version code 2 is used for the corrected release.
+The native React host now follows `BuildConfig.IS_HERMES_ENABLED` instead of assuming Hermes is compiled in, so the source starts correctly whichever JavaScript engine a build selects. The published 1.0.0 F-Droid build keeps Hermes and uses Android version code 1.
 
 ## 1.0.0
 

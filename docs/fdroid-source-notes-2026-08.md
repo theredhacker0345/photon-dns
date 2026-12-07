@@ -56,12 +56,12 @@ On 2026-08-19, Pocket Relay’s source-pinned metadata file was committed to
 `e1742d0febd5c3337f98a51267bfca61967139a2`. A cross-project merge request was
 then opened against `fdroid/fdroiddata:master`:
 [!46222 — Add Pocket Relay 1.0.0 (com.app.pockethermes)](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/46222).
-The recipe targets public immutable tag `v1.0.0-fdroid.2` at
-`4ce53341ce0f47ad94f164a0d4fbff40b137f5d2`, declares GPL-3.0-only, and carries
+F-Droid accepted the recipe and published version 1.0.0 (version code 1) on
+2026-11-17. Upstream `fdroiddata` master builds it from public commit
+`2a328d493b76b847c692c2841f4344bb38f425c0`, declares GPL-3.0-only, and carries
 the `NonFreeNet` anti-feature for Telegram and owner-selected AI-provider
-network services. The merge request is a review submission, not evidence of
-acceptance; F-Droid’s own lint, scanner, build-server, and reviewer checks are
-still required.
+network services. The accepted recipe sets `UpdateCheckMode: Tags`, so the next
+version is resolved through an immutable release tag on the public repository.
 
 ## Python dependency conclusion
 
