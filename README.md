@@ -11,7 +11,7 @@
 | **Package identifier** | `com.app.pockethermes` |
 | **Platform** | Android 7.0+; ARM64 device host target |
 | **Embedded runtime** | CPython 3.11 · Hermes Agent 0.20.1 pinned and vendored |
-| **F-Droid status** | MR !46222 is open; its latest reviewer-response pipeline passed all nine jobs. Maintainer review and owner physical-device acceptance remain external gates. |
+| **F-Droid status** | Version 1.0.0 (version code 1) is published on [F-Droid](https://f-droid.org/packages/com.app.pockethermes/): added 2026-11-17 and built by F-Droid from public commit `2a328d4`. Owner physical-device acceptance remains an external gate. |
 
 Pocket Relay is for a person who wants to dedicate an Android phone to a long-running personal agent while keeping the control plane on that phone. It is not a rooting tool, a Linux distribution, a general-purpose Android automation framework, a device-wide sandbox, or a promise that Android/OEM background policies can be bypassed.
 
@@ -196,9 +196,9 @@ The embedded agent can reason over owner messages and return model-generated tex
 
 ## F-Droid and release status
 
-Pocket Relay 1.0.0 is under F-Droid review through [MR !46222](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/46222). The latest reviewer-response pipeline, `2780396625`, passed every job: F-Droid build, update checks, redirects, lint, metadata rewriting, script checks, schema validation, source scan, and APK validation. The MR contains the canonical `NonFreeNet` explanation because optional Telegram and third-party AI endpoints are non-free network services; this does not change the application’s GPL-3.0-only license.[4]
+Pocket Relay 1.0.0 (version code 1) was published on [F-Droid](https://f-droid.org/packages/com.app.pockethermes/) on 2026-11-17 through [MR !46222](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/46222). The listing is built and signed by F-Droid from public commit `2a328d493b76b847c692c2841f4344bb38f425c0` for `arm64-v8a` on Android 7.0+, and the reviewer-response pipeline `2780396625` passed all nine jobs before publication: F-Droid build, update checks, redirects, lint, metadata rewriting, script checks, schema validation, source scan, and APK validation. The listing carries the canonical `NonFreeNet` classification because optional Telegram and third-party AI endpoints are non-free network services; this does not change the application’s GPL-3.0-only license.[4]
 
-The remaining external gates are F-Droid maintainer acceptance and owner physical-device acceptance. Do not claim store publication until F-Droid accepts and publishes the package. No new tag, release, or version was created during the current 1.0.0 submission work.
+The accepted recipe resolves later versions through `UpdateCheckMode: Tags`, so each new release needs an immutable release tag on the public repository. Owner physical-device acceptance with real Telegram and model credentials remains external to the published listing.
 
 ## Development
 
