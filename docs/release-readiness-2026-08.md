@@ -1,40 +1,40 @@
 # Pocket Relay F-Droid Release Verification — August 2026
 
 This verification covers the **Pocket Relay 1.0.0** source tree, Android package
-`com.app.pockethermes`, and its immutable candidate tag `v1.0.0-fdroid.2`
-(`4ce53341ce0f47ad94f164a0d4fbff40b137f5d2`). It distinguishes
+`com.app.pockethermes`, and the public source commit F-Droid builds it from,
+`2a328d493b76b847c692c2841f4344bb38f425c0`. It distinguishes
 source-verified controls from device-only checks and F-Droid’s own independent
-build-server review. It is therefore an evidence record, not a claim that the
-application has already been accepted by F-Droid.
+build-server review. It is therefore an evidence record for the review that
+followed.
 
 > **Assessment.** The public source, licensing, owner-facing control plane,
 > Android-local notification implementation, vendored Python build inputs, and
-> deterministic local ARM64 release packaging are ready for maintainer handoff.
-> The project is **submitted for F-Droid review** through
+> deterministic local ARM64 release packaging supported the submission in
 > [fdroid/fdroiddata merge request !46222](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/46222).
-> A clean F-Droid build-server build, reviewer anti-feature classification,
-> acceptance, and real ARM64 hardware acceptance with owner-supplied credentials
-> remain external release gates.
+> F-Droid accepted it and published version 1.0.0 on 2026-11-17 with the
+> `NonFreeNet` classification applied. Real ARM64 hardware acceptance with
+> owner-supplied credentials remains the owner's own release gate.
 
 ## Scope and evidence
 
 F-Droid requires publicly available current source, an open-source license, and
 a FLOSS dependency/toolchain. Its inclusion policy rejects Firebase, Google
 Play Services, proprietary tracking, advertising, and Crashlytics dependencies.[1] [2]
-The repository's public GitLab `main` branch and `v1.0.0-fdroid.2` tag resolve
-to `4ce53341ce0f47ad94f164a0d4fbff40b137f5d2`. The committed recipe declares
-that Git URL using `RepoType: git` and pins the same immutable tag for the
-submitted build.
+The accepted recipe pins commit
+`2a328d493b76b847c692c2841f4344bb38f425c0` of the public GitLab repository and
+declares that URL using `RepoType: git`. Later releases are resolved through
+`UpdateCheckMode: Tags`, so each new version needs an immutable release tag on
+the same public repository.
 
 | Area | Evidence reviewed | Verification result | Remaining condition |
 |---|---|---|---|
-| Source, identifiers, and license | `LICENSE`, `package.json`, `app.config.ts`, `android/app/build.gradle`, `metadata/com.app.pockethermes.yml` | **Pass in source.** GPL-3.0-only, preserved Android package ID, `1.0.0` / version code `1`, and public GitLab source fields are aligned. | F-Droid reviewer verification of the submitted immutable `v1.0.0-fdroid.2` tag. |
+| Source, identifiers, and license | `LICENSE`, `package.json`, `app.config.ts`, `android/app/build.gradle`, `metadata/com.app.pockethermes.yml` | **Pass in source.** GPL-3.0-only, preserved Android package ID, `1.0.0` / version code `1`, and public GitLab source fields are aligned. | Verified by F-Droid in the accepted 1.0.0 submission. |
 | Owner-facing flows | Setup, provider connections/models, Agent Console, automations, skills, Settings, encrypted backup/restore, notifications | **Covered by source contracts and regression suite.** Device-only handoff flows remain visibly bounded and do not fabricate success. | Physical-device test with real credentials and Android permission prompts. |
 | Android notification stack | Native `PocketRelayLocalNotifications`, `PocketHermesBootReceiver`, Settings master preference, `backup-reminders.ts`, merged release manifest | **Pass locally.** Test, reminder, and safety delivery is device-local, permission-first, master-gated, and Firebase-free. | Repeat manifest inspection in the F-Droid build environment. |
 | Privacy and tracking | JavaScript/native imports, manifest surface, Fastlane listing, merged release manifest | **Pass locally.** No analytics, crash-reporting, push-token, Firebase, or Google Play Services path is retained; credentials remain in protected storage and are excluded from backups. | Confirm the F-Droid-built dependency graph. |
 | Security boundaries | Backup contract, MCP contract, QuickJS native executor, Telegram worker policy | **Pass in source.** Credentials are excluded from portable backups; restore stays preview-first; MCP is remote HTTPS-only with expiring owner approvals; QuickJS is owner-approved, isolated, and limited to data transformation rather than shell, Python, compiler, filesystem, or network access; Telegram handling is owner-chat allowlisted and fail-closed. | Exercise failures and recovery on hardware. |
-| Build recipe and reproducibility | F-Droid metadata, release preflight, Gradle signing policy, vendored Hermes/Pydantic Core provenance, offline wheel assemblers, and two clean local `assembleRelease` builds | **Pass locally.** Hermes Agent 0.20.1 and Pydantic Core 2.46.4 source closures are verified vendor inputs; Gradle rebuilds all local Python wheels before Chaquopy packaging. Two clean unsigned ARM64 builds matched exactly at SHA-256 `235927e9cce6c89580f88f991e2e7f647c92c73b21ad06e1b7abbfe0208fcd81`. | Run `fdroid lint` and an independent F-Droid build-server build from the final public tag. |
-| Network-service disclosure | Feature design and Fastlane listing | **Requires F-Droid reviewer classification.** Telegram and owner-selected model providers are network services outside the APK; the app describes this honestly and offers no hidden telemetry. | Confirm the appropriate F-Droid anti-feature labels with the reviewer, including whether configured third-party model services require `NonFreeNet`. |
+| Build recipe and reproducibility | F-Droid metadata, release preflight, Gradle signing policy, vendored Hermes/Pydantic Core provenance, offline wheel assemblers, and two clean local `assembleRelease` builds | **Pass locally.** Hermes Agent 0.20.1 and Pydantic Core 2.46.4 source closures are verified vendor inputs; Gradle rebuilds all local Python wheels before Chaquopy packaging. Two clean unsigned ARM64 builds matched exactly at SHA-256 `235927e9cce6c89580f88f991e2e7f647c92c73b21ad06e1b7abbfe0208fcd81`. | Completed for 1.0.0: F-Droid ran lint and its own build server, and that APK is what the listing serves. |
+| Network-service disclosure | Feature design and Fastlane listing | **Resolved.** Telegram and owner-selected model providers are network services outside the APK; the app describes this honestly and offers no hidden telemetry. | The published 1.0.0 listing carries `NonFreeNet`; keep the Fastlane description honest for later versions. |
 
 ## Feature verification boundary
 
@@ -82,18 +82,18 @@ build `commit`, version details, source links, anti-feature declarations, and
 Fastlane listing content used here.[3] The quick-start guide recommends a
 version tag plus Fastlane title, description, icon, screenshots, and a
 version-code changelog.[1] The source tree provides the description, icon, and
-`changelogs/1.txt`; current release screenshots should be captured from the
-real ARM64 candidate before submission rather than generated from a web preview.
+`changelogs/1.txt`; for later versions, release screenshots should be captured
+from a real ARM64 build rather than generated from a web preview.
 
 | Ordered submission gate | Status | Required evidence or action |
 |---|---|---|
 | 1. Finish source validation | Passed locally | Deterministic tests, TypeScript, lint, release preflight, Kotlin compile, native local-wheel prerequisite, manifest inspection, and two clean release builds passed. |
 | 2. Eliminate wheel-build network clone | Passed locally | Hermes Agent and Pydantic Core are verified vendored source inputs; local wheel assembly fails closed and makes no network request. |
 | 3. Normalize artifact reproducibility | Passed locally | The hermetic wrapper produced two clean unsigned ARM64 APKs with the same SHA-256 checksum; retain this evidence with the candidate. |
-| 4. Publish immutable candidate | Passed | Public GitLab `main` and immutable `v1.0.0-fdroid.2` resolve to `4ce53341ce0f47ad94f164a0d4fbff40b137f5d2`. |
+| 4. Publish immutable candidate | Passed | F-Droid's accepted recipe pins public commit `2a328d493b76b847c692c2841f4344bb38f425c0` for the 1.0.0 build. |
 | 5. Hardware acceptance | Pending | Complete `docs/physical-device-backup-acceptance-checklist.md` plus the flow matrix above on Android 7.0+ ARM64 hardware. |
-| 6. F-Droid tooling review | Submitted for review | [MR !46222](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/46222) adds the recipe; F-Droid must run lint and a clean build-server build. |
-| 7. Reviewer anti-feature decision | Pending | Disclose Telegram and owner-configured provider networking; accept F-Droid's final anti-feature labels where applicable. |
+| 6. F-Droid tooling review | Passed | [MR !46222](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/46222) added the recipe; F-Droid's lint and build-server build produced the published 1.0.0 APK. |
+| 7. Reviewer anti-feature decision | Resolved | F-Droid applied `NonFreeNet` to the 1.0.0 listing for Telegram and owner-configured provider networking. |
 
 ## References
 
