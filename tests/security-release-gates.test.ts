@@ -175,7 +175,8 @@ describe("security and FOSS release gates", () => {
     expect(fdroidMetadata).not.toContain("rustup-init.sh");
     expect(fdroidMetadata).not.toContain("srclibs:\n      - rustup@");
     expect(fdroidMetadata).toContain("rustup default 1.88.0\n      - rustup target add aarch64-linux-android");
-    expect(fdroidMetadata).toContain('echo "hermesEnabled=false" >> ../gradle.properties');
+    expect(fdroidMetadata).toContain("scanignore:\n      - node_modules/react-native/sdks/hermesc/linux64-bin/hermesc");
+    expect(fdroidMetadata).not.toContain("hermesEnabled=false");
     expect(fdroidMetadata).toContain('echo "deb https://deb.debian.org/debian bookworm main" > /etc/apt/sources.list.d/bookworm.list');
     expect(fdroidMetadata).toContain("Optional Telegram gateway and third-party AI provider endpoints are non-free\n      network services.");
     expect(fdroidMetadata).toContain("build: bash ../../scripts/build-android-python-wheels.sh");
@@ -202,8 +203,9 @@ describe("security and FOSS release gates", () => {
     expect(fdroidMetadata).toContain("non-free\n      network services.");
     expect(fdroidMetadata).not.toContain("Binaries:");
     expect(fdroidMetadata).not.toContain("AllowedAPKSigningKeys:");
-    expect(fdroidMetadata).toContain("AutoUpdateMode: None");
-    expect(fdroidMetadata).toContain("commit: 89c848d3ebfa230d614437ff58bf0c3a5ac3955c");
+    expect(fdroidMetadata).toContain("AutoUpdateMode: Version");
+    expect(fdroidMetadata).toContain("UpdateCheckMode: Tags");
+    expect(fdroidMetadata).toContain("commit: 2a328d493b76b847c692c2841f4344bb38f425c0");
     expect(fdroidMetadata).toContain("node scripts/prepare-fdroid-expo-autolinking.mjs");
     expect(fdroidMetadata).toContain("gradle:\n      - yes");
     expect(fdroidMetadata).not.toContain("gradle:\n      - release");
