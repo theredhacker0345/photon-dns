@@ -18,11 +18,11 @@ are deliberately supplied. It must never fall back to the Android debug key.
 
 ## Current boundary
 
-This repository contains the source recipe and local verification tooling, but
-**does not yet have a configured public upstream Git URL and immutable release
-tag**. The metadata is therefore intentionally not a submission-ready
-fdroiddata entry until those two maintainer-controlled publication inputs
-exist.
+The public GitLab repository and the accepted `fdroiddata` recipe now satisfy
+those inputs for version 1.0.0: F-Droid published it on 2026-11-17 from public
+commit `2a328d493b76b847c692c2841f4344bb38f425c0`. The recipe resolves later
+releases through `UpdateCheckMode: Tags`, so every future version still needs
+its own immutable release tag on the same public repository.
 
 ## Sources
 

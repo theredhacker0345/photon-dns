@@ -17,12 +17,12 @@ the Android runtime graph.
 
 | Requirement | Local evidence | Status | Remaining owner-controlled action |
 |---|---|---|---|
-| Open-source license | `LICENSE`, Python and JavaScript SBOMs, `license-audit.json` | Passed locally; public source tag pushed | F-Droid reviewer verification. |
+| Open-source license | `LICENSE`, Python and JavaScript SBOMs, `license-audit.json` | Passed locally; public source pushed | F-Droid reviewer verification passed for the published 1.0.0 listing. |
 | Dependency closure | `pnpm run sbom:js`, `pnpm run sbom:python`, `pnpm run audit:licenses` | Passed locally with no manual-review or blocked license items | Repeat from the tagged checkout. |
-| Unsigned F-Droid artifact | `android/app/build.gradle` emits an unsigned release when no release key is supplied | Configured and source-tested | Build it on F-Droid's build server. |
-| Reproducible release target | `scripts/reproducible-android-build.sh` plus two clean ARM64 builds | Passed locally | Both unsigned APKs matched at SHA-256 `235927e9cce6c89580f88f991e2e7f647c92c73b21ad06e1b7abbfe0208fcd81`; repeat this from the final tag and F-Droid environment. |
+| Unsigned F-Droid artifact | `android/app/build.gradle` emits an unsigned release when no release key is supplied | Configured and source-tested | F-Droid's build server produced the published 1.0.0 APK. |
+| Reproducible release target | `scripts/reproducible-android-build.sh` plus two clean ARM64 builds | Passed locally | Both unsigned APKs matched at SHA-256 `235927e9cce6c89580f88f991e2e7f647c92c73b21ad06e1b7abbfe0208fcd81`; repeat this from each future release tag. |
 | F-Droid metadata | `metadata/com.app.pockethermes.yml`, Fastlane content, verified vendor provenance, and offline wheel builders | Accepted in [MR !46222](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/46222) | F-Droid lint and build-server validation passed for the published 1.0.0 APK. |
-| Current-device proof | The preserved ARM64 APK is available for baseline inspection | Historical artifact only | Build and test a **post-gap-closure** release APK on a physical device before publication. |
+| Current-device proof | The preserved ARM64 APK is available for baseline inspection | Historical artifact only | Build and test a **post-gap-closure** release APK on a physical device. |
 
 ## Maintainer handoff sequence
 
@@ -30,7 +30,7 @@ First, verify the checked-in Hermes Agent and Pydantic Core provenance manifests
 then run the local hermetic reproducibility gate. This has been completed for
 the submitted source snapshot: the accepted recipe pins public commit
 `2a328d493b76b847c692c2841f4344bb38f425c0`, and its F-Droid metadata
-contribution is now in [MR !46222](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/46222).
+contribution was accepted through [MR !46222](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/46222).
 F-Droid requires a public, unauthenticated HTTPS repository for a Git `Repo`
 and identifies individual builds by their `commit` field.[1]
 
@@ -54,11 +54,11 @@ policy gates. This current device validation is deliberately separate from the
 sandbox tests because it depends on real Android hardware and user-supplied
 Telegram/model credentials.
 
-Finally, the F-Droid maintainers will run `fdroid lint com.app.pockethermes`
-and a clean build-server build from the submitted public tag. If
-direct-distribution upstream APKs are later offered, sign them with `apksigner`
-and use F-Droid's documented signature comparison flow before asserting
-reproducibility.[2]
+Finally, the F-Droid maintainers ran `fdroid lint com.app.pockethermes` and a
+clean build-server build from the submitted public commit; that build is the
+published 1.0.0 APK. If direct-distribution upstream APKs are later offered,
+sign them with `apksigner` and use F-Droid's documented signature comparison
+flow before asserting reproducibility.[2]
 
 ## References
 

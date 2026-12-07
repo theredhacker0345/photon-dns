@@ -24,8 +24,8 @@ The preserved APK is the previously built ARM64 artifact and has **not** been
 rebuilt during this release-hardening pass, by design. It demonstrates that the
 native packaging pipeline produced the measured artifact, but it must not be
 represented as a binary of the post-gap-closure source tree. A fresh unsigned
-APK from the published immutable source tag is required before F-Droid
-submission and current-device acceptance testing.
+APK from the published source commit is required before current-device
+acceptance testing.
 
 ## F-Droid readiness boundary
 
@@ -33,17 +33,18 @@ Pocket Relay has a source-controlled unsigned-release configuration. In the
 absence of a maintainer key, Gradle produces an unsigned release; when an
 explicit maintainer release key is supplied, the release build uses that key
 only and never inherits Android's debug key. F-Droid metadata and maintainer
-notes now identify the public repository/tag requirement instead of making a
-premature submission claim.
+notes identify the public repository and pinned commit instead of a premature
+submission claim. F-Droid accepted the recipe in
+[MR !46222](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/46222) and
+published version 1.0.0 (version code 1) on 2026-11-17, built and signed by
+F-Droid from public commit `2a328d493b76b847c692c2841f4344bb38f425c0`.
 
 F-Droid requires the build recipe's Git repository to be public, HTTPS, and
 unauthenticated, while a build entry identifies its source through a
 `commit`.[1] Its reproducibility process compares a F-Droid-built unsigned
 artifact with an upstream-signed artifact using signature-compatible
-comparison.[2] The remaining publication steps are therefore: publish the
-complete source, create an immutable public tag, set real metadata URLs and
-the matching commit, run the clean F-Droid build, and validate the fresh APK on
-a physical ARM64 device with the owner's credentials.
+comparison.[2] Publication is complete; the remaining step is to validate a
+fresh ARM64 APK on physical hardware with the owner's credentials.
 
 ## References
 
